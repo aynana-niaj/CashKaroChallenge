@@ -77,7 +77,7 @@ Users can shortlist items for later instead of having to make an immediate decis
   <tr>
     <td>
       <a href="App%20Screenshots/3_Image.png">
-        <img src="App%20Screenshots/3_Image.png" height="450" alt="Daily pile" />
+        <img src="App%20Screenshots/3_Image.png" height="700" alt="Daily pile" />
       </a>
     </td>
     <td>
