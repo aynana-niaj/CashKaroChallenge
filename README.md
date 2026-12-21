@@ -168,13 +168,8 @@ Every bit of progress counts, whether it's completing the daily target or making
       </a>
     </td>
     <td align="center" valign="top">
-      <a href="App%20Screenshots/16_Deletion.png">
-        <img src="App%20Screenshots/16_Deletion.png" height="450" alt="Bin containing unwanted media that users can permanently delete to reclaim storage space." />
-      </a>
-    </td>
-    <td align="center" valign="top">
-      <a href="App%20Screenshots/16_Emptybin.png">
-        <img src="App%20Screenshots/16_Emptybin.png" height="450" alt="Empty Bin screen confirming that unwanted media has been permanently cleared." />
+      <a href="App%20Screenshots/15_Extramile.png">
+        <img src="App%20Screenshots/15_Extramile.png" height="450" alt="User's additional effort being recognised." />
       </a>
     </td>
   </tr>
@@ -187,3 +182,18 @@ Every bit of progress counts, whether it's completing the daily target or making
 Sift isn't just about deleting more photos. It's about making intentional decisions about the digital clutter we accumulate every day.
 
 By combining AI-assisted sorting with small daily actions, Sift makes it easier to keep the memories that matter and let go of the rest.
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+       <a href="App%20Screenshots/16_Deletion.png">
+        <img src="App%20Screenshots/16_Deletion.png" height="450" alt="Bin containing unwanted media that users can permanently delete to reclaim storage space." />
+      </a>
+    </td>
+    <td align="center" valign="top">
+    <a href="App%20Screenshots/16_Emptybin.png">
+        <img src="App%20Screenshots/16_Emptybin.png" height="450" alt="Empty Bin screen confirming that unwanted media has been permanently cleared." />
+      </a>
+    </td>
+  </tr>
+</table>
