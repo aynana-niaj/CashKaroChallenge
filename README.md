@@ -44,6 +44,7 @@ The experience begins with a simple promise: a lighter phone and a calmer mind. 
   </tr>
 </table>
 
+
 ### 2. Decide what deserves to stay
 
 Users can review individual photos and choose what happens to them. Not every decision needs to be immediate: items can be shortlisted for later review instead of being kept or deleted on the spot.
@@ -62,8 +63,14 @@ This makes the process less overwhelming and gives users room to make thoughtful
         <img src="App%20Screenshots/5_Showlater.png" height="450" alt="Image action interface showing the option to save an item for a later review." />
       </a>
     </td>
+      <td align="center" valign="top">
+      <a href="App%20Screenshots/16_Deletion.png">
+        <img src="App%20Screenshots/16_Deletion.png" height="450" alt="Deleting images permanently from the bin" />
+      </a>
+    </td>
   </tr>
 </table>
+
 
 ### 3. Keep your gallery organised and find what you've forgotten
 
@@ -107,6 +114,7 @@ Beyond finding images, contextual actions let users explore individual items fur
   </tr>
 </table>
 
+
 ### 5. Build consistency, one day at a time
 
 Daily targets and streaks encourage users to return without making decluttering feel like another demanding task. Users can customise how many pictures they want to sort each day through Settings, keeping the experience aligned with their own pace.
@@ -132,6 +140,7 @@ Once the day's target is complete, Sift acknowledges the progress and gives user
     </td>
   </tr>
 </table>
+
 
 ### 6. A little extra effort goes a long way
 
