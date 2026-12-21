@@ -1,4 +1,4 @@
-# [App Name]
+# [SIFT]
 
 ### A lighter phone. A calmer mind.
 
