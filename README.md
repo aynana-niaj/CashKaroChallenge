@@ -34,7 +34,7 @@ The experience begins with a simple promise: a lighter phone and a calmer mind. 
     </td>
     <td>
       <a href="App%20Screenshots/1_Home.jpeg">
-        <img src="App%20Screenshots/1_Home.jpeg" height="700" alt="Home dashboard displaying the daily sorting task, a preview of the media pile and user collections." />
+        <img src="App%20Screenshots/1_Home.png" height="700" alt="Home dashboard displaying the daily sorting task, a preview of the media pile and user collections." />
       </a>
     </td>
   </tr>
