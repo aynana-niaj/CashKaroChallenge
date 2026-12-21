@@ -1,0 +1,63 @@
+# [App Name]
+
+### A lighter phone. A calmer mind.
+
+An Android app that makes digital decluttering a simple daily habit. Review, organise and clear your gallery in small batches, with intelligent tools to find similar photos and rediscover forgotten media.
+
+---
+
+## The idea
+
+Our phone galleries have become digital dumping grounds. Thousands of photos, screenshots, GIFs and videos accumulate over time, making it difficult to find what matters, decide what to delete, or move content across devices.
+
+As storage costs rise, users often resort to buying more space, subscribing to cloud storage or transferring media to external drives, carrying the clutter along with them.
+
+**What if decluttering your gallery didn't have to be a weekend-long task?**
+
+[App Name] turns it into a small, manageable daily habit. Instead of asking users to sort through their entire gallery, it brings a handful of items forward each day, helping them gradually make space for what matters.
+
+---
+
+## How it works
+
+### 1. Start small, make it a habit
+
+The experience begins with a simple promise: a lighter phone and a calmer mind. The home screen gives users a quick overview of their daily sorting task, along with their collections and progress.
+
+**[Screenshot: Intro / Welcome Screen]**
+
+**[Screenshot: Home Screen – Daily Sorting Card and Collections]**
+
+### 2. Your gallery, organised in one place
+
+The Library gives users a view of their media, making it easier to browse and revisit items without getting lost in an endless camera roll.
+
+**[Screenshot: Library]**
+
+### 3. Find what you've forgotten
+
+Not everything in a gallery is a memory. Bills, receipts, references and screenshots often get buried under hundreds of other images. Search helps users bring relevant media back into view, such as billing-related images.
+
+**[Screenshot: Search – Billing-related Images]**
+
+### 4. Decide what deserves to stay
+
+Users can shortlist items for later instead of having to make an immediate decision. A bottom sheet presents the available actions, allowing users to choose what happens to an image. Items selected for later can be revisited rather than forgotten in the gallery.
+
+**[Screenshot: Shortlist for Me – Action Bottom Sheet]**
+
+**[Screenshot: Select for Later]**
+
+**[Screenshot: Follow-up Bottom Sheet / Confirmation]**
+
+### 5. Build consistency, one day at a time
+
+Once the day's sorting is complete, users see a completion screen. Streaks add a gentle nudge to return regularly, turning an otherwise tedious task into a repeatable habit.
+
+**[Screenshot: Done for Today – Success Screen]**
+
+**[Screenshot: Active Streak – Streak Bottom Sheet]**
+
+### 6. Make your library work for you
+
+Collections let users group and sort images in a way that makes sense to them, giving their gallery more structure
