@@ -24,6 +24,7 @@ Sift turns it into a small, manageable daily habit. Instead of asking users to s
 
 The experience begins with a simple promise: a lighter phone and a calmer mind. The home screen gives users an overview of their daily sorting task, along with a preview of their media pile and collections.
 
+
 <table>
   <tr>
     <td align="center" valign="top">
@@ -44,6 +45,7 @@ The experience begins with a simple promise: a lighter phone and a calmer mind. 
   </tr>
 </table>
 
+
 ### 2. Let AI shortlist similar photos for you
 
 Ever taken multiple versions of the same photo, only to leave them all sitting in your gallery?
@@ -51,6 +53,7 @@ Ever taken multiple versions of the same photo, only to leave them all sitting i
 Sift uses AI to identify and group similar photos, including burst-like shots, so you can compare them together instead of hunting through your entire camera roll. Its **Shortlist for Me** feature helps narrow down the selection, bringing potential keepers forward for your review.
 
 Rather than making you inspect every image individually, Sift takes care of the initial sorting so you can focus on deciding which moments deserve to stay.
+
 
 <table>
   <tr>
@@ -72,11 +75,13 @@ Rather than making you inspect every image individually, Sift takes care of the 
   </tr>
 </table>
 
+
 ### 3. You're still in control of what stays
 
 Not every photo needs an immediate decision. You can shortlist individual items for later review, move unwanted media to the Bin, or keep the images you want to hold on to.
 
 The aim is to make each decision easier without taking control away from the user.
+
 
 <table>
   <tr>
@@ -93,11 +98,13 @@ The aim is to make each decision easier without taking control away from the use
   </tr>
 </table>
 
+
 ### 4. Find and revisit media without endless scrolling
 
 The Library gives users an organised, browsable view of their gallery, while collections let them group and sort images in a way that makes sense to them.
 
 AI-powered search also helps bring forgotten media back into view using everyday keywords, so finding an image doesn't have to mean scrolling through thousands of files.
+
 
 <table>
   <tr>
@@ -114,9 +121,11 @@ AI-powered search also helps bring forgotten media back into view using everyday
   </tr>
 </table>
 
+
 ### 5. Make more of the media you keep
 
 Sift also offers contextual actions to explore individual images further. Users can ask AI questions, search the web or discover additional information related to an image.
+
 
 <table>
   <tr>
@@ -133,11 +142,13 @@ Sift also offers contextual actions to explore individual images further. Users 
   </tr>
 </table>
 
+
 ### 6. Build consistency, one day at a time
 
 Daily targets and streaks encourage users to return without making decluttering feel like another demanding task. Users can customise how many pictures they want to sort each day through Settings.
 
 Once the day's target is complete, Sift acknowledges the progress and gives users a reason to return the next day.
+
 
 <table>
   <tr>
@@ -159,11 +170,13 @@ Once the day's target is complete, Sift acknowledges the progress and gives user
   </tr>
 </table>
 
+
 ### 7. A little extra effort goes a long way
 
 Sift doesn't stop users once they've reached their daily target. Those who want to keep going can sort additional media, clear unwanted items from the Bin and permanently delete them to reclaim storage space.
 
 Every bit of progress counts, whether it's completing the daily target or making extra room by clearing the Bin.
+
 
 <table>
   <tr>
@@ -180,6 +193,7 @@ Every bit of progress counts, whether it's completing the daily target or making
   </tr>
 </table>
 
+
 ---
 
 ## Keep what matters. Let go of the rest.
@@ -187,6 +201,7 @@ Every bit of progress counts, whether it's completing the daily target or making
 Sift isn't just about deleting more photos. It's about making intentional decisions about the digital clutter we accumulate every day.
 
 By combining AI-assisted sorting with small daily actions, Sift makes it easier to keep the memories that matter and let go of the rest.
+
 
 <table>
   <tr>
@@ -202,3 +217,4 @@ By combining AI-assisted sorting with small daily actions, Sift makes it easier 
     </td>
   </tr>
 </table>
+
