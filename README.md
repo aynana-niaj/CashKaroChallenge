@@ -2,7 +2,7 @@
 
 ### A lighter phone. A calmer mind.
 
-Sift is an Android app that makes digital decluttering a simple daily habit. Review, organise and clear your gallery in small batches, with intelligent tools to find similar photos and rediscover forgotten media.
+Sift is an Android app that makes digital decluttering a simple daily habit. Review, organise and clear your gallery in small batches, with AI-powered tools to group similar photos, rediscover forgotten media and make room for what matters.
 
 ---
 
@@ -28,28 +28,37 @@ The experience begins with a simple promise: a lighter phone and a calmer mind. 
   <tr>
     <td align="center" valign="top">
       <a href="App%20Screenshots/0_Begin.jpeg">
-        <img src="App%20Screenshots/0_Begin.jpeg" width="400" alt="Welcome screen introducing Sift's goal of creating a lighter phone and a calmer mind through daily decluttering." />
+        <img src="App%20Screenshots/0_Begin.jpeg" width="260" alt="Welcome screen introducing Sift's goal of creating a lighter phone and a calmer mind through daily decluttering." />
       </a>
     </td>
     <td align="center" valign="top">
-      <a href="App%20Screenshots/1_Home.png">
-        <img src="App%20Screenshots/1_Home.png" width="400" alt="Sift's home dashboard displaying the daily sorting task, a preview of the media pile and user collections." />
+      <a href="App%20Screenshots/1_Home.jpeg">
+        <img src="App%20Screenshots/1_Home.jpeg" width="260" alt="Sift's home dashboard displaying the daily sorting task, a preview of the media pile and user collections." />
       </a>
     </td>
     <td align="center" valign="top">
       <a href="App%20Screenshots/3_Image.png">
-        <img src="App%20Screenshots/3_Image.png" width="400" alt="An image opened from Sift's Daily Sorting pile with options to organise or manage it." />
+        <img src="App%20Screenshots/3_Image.png" width="260" alt="An image opened from Sift's Daily Sorting pile for review." />
       </a>
     </td>
   </tr>
 </table>
 
+### 2. Let AI shortlist similar photos for you
 
-### 2. Decide what deserves to stay
+Ever taken multiple versions of the same photo, only to leave them all sitting in your gallery?
 
-Users can review individual photos and choose what happens to them. Not every decision needs to be immediate: items can be shortlisted for later review instead of being kept or deleted on the spot.
+Sift uses AI to identify and group similar photos, including burst-like shots, so you can compare them together instead of hunting through your entire camera roll. Its **Shortlist for Me** feature helps narrow down the selection, bringing potential keepers forward for your review.
 
-This makes the process less overwhelming and gives users room to make thoughtful decisions about their media.
+Rather than making you inspect every image individually, Sift takes care of the initial sorting so you can focus on deciding which moments deserve to stay.
+
+<!-- Add the screenshot showing AI-grouped similar/burst photos and the "Shortlist for Me" feature here. -->
+
+### 3. You're still in control of what stays
+
+Not every photo needs an immediate decision. You can shortlist individual items for later review, move unwanted media to the Bin, or keep the images you want to hold on to.
+
+The aim is to make each decision easier without taking control away from the user.
 
 <table>
   <tr>
@@ -63,22 +72,14 @@ This makes the process less overwhelming and gives users room to make thoughtful
         <img src="App%20Screenshots/5_Showlater.png" height="450" alt="Image action interface showing the option to save an item for a later review." />
       </a>
     </td>
-      <td align="center" valign="top">
-      <a href="App%20Screenshots/16_Deletion.png">
-        <img src="App%20Screenshots/16_Deletion.png" height="450" alt="Deleting images permanently from the bin" />
-      </a>
-    </td>
   </tr>
 </table>
 
+### 4. Find and revisit media without endless scrolling
 
-### 3. Keep your gallery organised and find what you've forgotten
+The Library gives users an organised, browsable view of their gallery, while collections let them group and sort images in a way that makes sense to them.
 
-The Library provides a browsable view of the user's media, making it easier to revisit images without getting lost in an endless camera roll. Collections add another layer of organisation, allowing users to group and sort images in a way that makes sense to them.
-
-But finding something in a gallery shouldn't always mean scrolling through it. Bills, receipts, references and screenshots often get buried under hundreds of unrelated images.
-
-Sift's AI-powered search helps users retrieve relevant media using everyday keywords. For example, a search for billing-related images can bring relevant results back into view.
+AI-powered search also helps bring forgotten media back into view using everyday keywords, so finding an image doesn't have to mean scrolling through thousands of files.
 
 <table>
   <tr>
@@ -89,35 +90,29 @@ Sift's AI-powered search helps users retrieve relevant media using everyday keyw
     </td>
     <td align="center" valign="top">
       <a href="App%20Screenshots/2b_Search.png">
-        <img src="App%20Screenshots/2b_Search.png" height="450" alt="Search results displaying billing-related images retrieved from the user's gallery." />
+        <img src="App%20Screenshots/2b_Search.png" height="450" alt="AI-powered search results retrieving relevant images from the user's gallery." />
       </a>
     </td>
   </tr>
 </table>
 
-### 4. Let AI help you explore your media
+### 5. Make more of the media you keep
 
-Beyond finding images, contextual actions let users explore individual items further. They can ask AI questions, search the web or discover additional information related to an image, making the gallery more useful than a place to simply store media.
+Sift also offers contextual actions to explore individual images further. Users can ask AI questions, search the web or discover additional information related to an image.
 
 <table>
   <tr>
     <td align="center" valign="top">
-      <a href="App%20Screenshots/3b_Image Details.png">
-        <img src="App%20Screenshots/3b_Image Details.png" height="450" alt="AI-powered gallery search surfacing relevant media through keywords." />
-      </a>
-    </td>
-    <td align="center" valign="top">
       <a href="App%20Screenshots/3_Image.png">
-        <img src="App%20Screenshots/3_Image.png" height="450" alt="Image view with contextual actions for exploring and managing individual media items." />
+        <img src="App%20Screenshots/3_Image.png" height="450" alt="Image view with contextual actions for exploring individual media items." />
       </a>
     </td>
   </tr>
 </table>
 
+### 6. Build consistency, one day at a time
 
-### 5. Build consistency, one day at a time
-
-Daily targets and streaks encourage users to return without making decluttering feel like another demanding task. Users can customise how many pictures they want to sort each day through Settings, keeping the experience aligned with their own pace.
+Daily targets and streaks encourage users to return without making decluttering feel like another demanding task. Users can customise how many pictures they want to sort each day through Settings.
 
 Once the day's target is complete, Sift acknowledges the progress and gives users a reason to return the next day.
 
@@ -141,8 +136,7 @@ Once the day's target is complete, Sift acknowledges the progress and gives user
   </tr>
 </table>
 
-
-### 6. A little extra effort goes a long way
+### 7. A little extra effort goes a long way
 
 Sift doesn't stop users once they've reached their daily target. Those who want to keep going can sort additional media, clear unwanted items from the Bin and permanently delete them to reclaim storage space.
 
@@ -172,6 +166,6 @@ Every bit of progress counts, whether it's completing the daily target or making
 
 ## Keep what matters. Let go of the rest.
 
-The goal isn't simply to delete more photos. It's to build a healthier relationship with the digital clutter we accumulate every day.
+Sift isn't just about deleting more photos. It's about making intentional decisions about the digital clutter we accumulate every day.
 
-By making decluttering approachable, helping users rediscover buried media and rewarding consistent progress, Sift aims to make every phone a little lighter and every gallery a little more intentional.
+By combining AI-assisted sorting with small daily actions, Sift makes it easier to keep the memories that matter and let go of the rest.
