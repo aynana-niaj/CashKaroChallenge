@@ -27,14 +27,14 @@ The experience begins with a simple promise: a lighter phone and a calmer mind. 
 
 <table>
   <tr>
-    <td>
+    <td valign="top">
       <a href="App%20Screenshots/0_Begin.jpeg">
-        <img src="App%20Screenshots/0_Begin.jpeg" height="700" alt="Welcome screen introducing the app's goal of creating a lighter phone and a calmer mind through daily decluttering." />
+        <img src="App%20Screenshots/0_Begin.jpeg" width="320" alt="Welcome screen introducing the app's goal of creating a lighter phone and a calmer mind through daily decluttering." />
       </a>
     </td>
-    <td>
+    <td valign="top">
       <a href="App%20Screenshots/1_Home.jpeg">
-        <img src="App%20Screenshots/1_Home.png" height="700" alt="Home dashboard displaying the daily sorting task, a preview of the media pile and user collections." />
+        <img src="App%20Screenshots/1_Home.jpeg" width="320" alt="Home dashboard displaying the daily sorting task, a preview of the media pile and user collections." />
       </a>
     </td>
   </tr>
