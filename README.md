@@ -121,8 +121,13 @@ Sift also offers contextual actions to explore individual images further. Users 
 <table>
   <tr>
     <td align="center" valign="top">
-      <a href="App%20Screenshots/3_Image.png">
-        <img src="App%20Screenshots/3_Image.png" height="450" alt="Image view with contextual actions for exploring individual media items." />
+      <a href="App%20Screenshots3b_Image Details.png">
+        <img src="App%20Screenshots/3b_Image Details.png" height="450" alt="Image view with contextual actions for exploring individual media items." />
+      </a>
+    </td>
+     <td align="center" valign="top">
+      <a href="App%20Screenshots3b_Image Details2.png">
+        <img src="App%20Screenshots/3b_Image Details2.png" height="450" alt="Image  web search with Google lens" />
       </a>
     </td>
   </tr>
