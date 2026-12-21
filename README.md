@@ -28,17 +28,17 @@ The experience begins with a simple promise: a lighter phone and a calmer mind. 
   <tr>
     <td align="center" valign="top">
       <a href="App%20Screenshots/0_Begin.jpeg">
-        <img src="App%20Screenshots/0_Begin.jpeg" width="260" alt="Welcome screen introducing Sift's goal of creating a lighter phone and a calmer mind through daily decluttering." />
+        <img src="App%20Screenshots/0_Begin.jpeg" width="400" alt="Welcome screen introducing Sift's goal of creating a lighter phone and a calmer mind through daily decluttering." />
       </a>
     </td>
     <td align="center" valign="top">
-      <a href="App%20Screenshots/1_Home.jpeg">
-        <img src="App%20Screenshots/1_Home.jpeg" width="260" alt="Sift's home dashboard displaying the daily sorting task, a preview of the media pile and user collections." />
+      <a href="App%20Screenshots/1_Home.png">
+        <img src="App%20Screenshots/1_Home.png" width="400" alt="Sift's home dashboard displaying the daily sorting task, a preview of the media pile and user collections." />
       </a>
     </td>
     <td align="center" valign="top">
       <a href="App%20Screenshots/3_Image.png">
-        <img src="App%20Screenshots/3_Image.png" width="260" alt="An image opened from Sift's Daily Sorting pile with options to organise or manage it." />
+        <img src="App%20Screenshots/3_Image.png" width="400" alt="An image opened from Sift's Daily Sorting pile with options to organise or manage it." />
       </a>
     </td>
   </tr>
