@@ -1,4 +1,4 @@
-# [SIFT]
+# SIFT
 
 ### A lighter phone. A calmer mind.
 
@@ -24,7 +24,8 @@ As storage costs rise, users often resort to buying more space, subscribing to c
 
 The experience begins with a simple promise: a lighter phone and a calmer mind. The home screen gives users a quick overview of their daily sorting task, along with their collections and progress.
 
-**[Screenshot: Intro / Welcome Screen]**
+**![Welcome screen introducing the app's goal of creating a lighter phone and a calmer mind through daily decluttering.](App Screenshots/0_Begin.png)
+**
 
 **[Screenshot: Home Screen – Daily Sorting Card and Collections]**
 
