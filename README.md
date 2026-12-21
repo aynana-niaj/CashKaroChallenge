@@ -63,7 +63,7 @@ Not everything in a gallery is a memory. Bills, receipts, references and screens
   <tr>
     <td>
       <a href="App%20Screenshots/2b_Search.png">
-        <img src="App%20Screenshots/2b_Search.png" height="700" alt="Search results displaying billing-related images retrieved from the user's gallery." />
+        <img src="App%20Screenshots/2b_Search.png" height="450" alt="Search results displaying billing-related images retrieved from the user's gallery." />
       </a>
     </td>
   </tr>
@@ -77,7 +77,7 @@ Users can shortlist items for later instead of having to make an immediate decis
   <tr>
     <td>
       <a href="App%20Screenshots/3_Image.png">
-        <img src="App%20Screenshots/3_Image.png" height="700" alt="Daily pile" />
+        <img src="App%20Screenshots/3_Image.png" height="450" alt="Daily pile" />
       </a>
     </td>
     <td>
@@ -100,7 +100,7 @@ Once the day's sorting is complete, users see a completion screen. Streaks add a
 <table>
   <tr>
     <td>
-      <a href="App%20Screenshots/7_Don%20fo%20today.png">
+      <a href="App%20Screenshots/7_Done%20for%20today.png">
         <img src="App%20Screenshots/7_Don%20fo%20today.png" height="700" alt="Daily completion screen celebrating the user's progress after finishing their sorting goal." />
       </a>
     </td>
