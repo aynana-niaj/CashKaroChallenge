@@ -52,7 +52,25 @@ Sift uses AI to identify and group similar photos, including burst-like shots, s
 
 Rather than making you inspect every image individually, Sift takes care of the initial sorting so you can focus on deciding which moments deserve to stay.
 
-<!-- Add the screenshot showing AI-grouped similar/burst photos and the "Shortlist for Me" feature here. -->
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <a href="App%20Screenshots/4a_Shortlist_Before.png">
+        <img src="App%20Screenshots/4a_Shortlist_Before.png" width="260" alt="Welcome screen introducing Sift's goal of creating a lighter phone and a calmer mind through daily decluttering." />
+      </a>
+    </td>
+    <td align="center" valign="top">
+      <a href="App%20Screenshots/4b_Shortlist for me.png">
+        <img src="App%20Screenshots/4b_Shortlist for me.png" width="260" alt="Sift's home dashboard displaying the daily sorting task, a preview of the media pile and user collections." />
+      </a>
+    </td>
+    <td align="center" valign="top">
+      <a href="App%20Screenshots/4c_Shortlist_After.png">
+        <img src="App%20Screenshots/4c_Shortlist_After.png" width="260" alt="An image opened from Sift's Daily Sorting pile for review." />
+      </a>
+    </td>
+  </tr>
+</table>
 
 ### 3. You're still in control of what stays
 
