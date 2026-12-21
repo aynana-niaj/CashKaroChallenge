@@ -24,9 +24,22 @@ As storage costs rise, users often resort to buying more space, subscribing to c
 
 The experience begins with a simple promise: a lighter phone and a calmer mind. The home screen gives users a quick overview of their daily sorting task, along with their collections and progress.
 
-![Welcome screen introducing the app's goal of creating a lighter phone and a calmer mind through daily decluttering.](App%20Screenshots/0_Begin.jpeg)
 
-![Home dashboard displaying the daily sorting task, a preview of the media pile and user collections.](App%20Screenshots/1_Home.png)
+<table>
+  <tr>
+    <td>
+      <a href="App%20Screenshots/0_Begin.jpeg">
+        <img src="App%20Screenshots/0_Begin.jpeg" height="700" alt="Welcome screen introducing the app's goal of creating a lighter phone and a calmer mind through daily decluttering." />
+      </a>
+    </td>
+    <td>
+      <a href="App%20Screenshots/1_Home.jpeg">
+        <img src="App%20Screenshots/1_Home.jpeg" height="700" alt="Home dashboard displaying the daily sorting task, a preview of the media pile and user collections." />
+      </a>
+    </td>
+  </tr>
+</table>
+
 
 ### 2. Your gallery, organised in one place
 
