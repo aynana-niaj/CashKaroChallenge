@@ -49,7 +49,7 @@ The Library gives users a view of their media, making it easier to browse and re
   <tr>
     <td>
       <a href="App%20Screenshots/2_Library.png">
-        <img src="App%20Screenshots/2_Library.png" height="700" alt="Media library showing the user's gallery in an organised, browsable view." />
+        <img src="App%20Screenshots/2_Library.png" height="450" alt="Media library showing the user's gallery in an organised, browsable view." />
       </a>
     </td>
   </tr>
