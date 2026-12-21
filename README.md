@@ -32,8 +32,8 @@ The experience begins with a simple promise: a lighter phone and a calmer mind. 
       </a>
     </td>
     <td align="center" valign="top">
-      <a href="App%20Screenshots/1_Home.jpeg">
-        <img src="App%20Screenshots/1_Home.jpeg" width="260" alt="Sift's home dashboard displaying the daily sorting task, a preview of the media pile and user collections." />
+      <a href="App%20Screenshots/1_Home.png">
+        <img src="App%20Screenshots/1_Home.png" width="260" alt="Sift's home dashboard displaying the daily sorting task, a preview of the media pile and user collections." />
       </a>
     </td>
     <td align="center" valign="top">
