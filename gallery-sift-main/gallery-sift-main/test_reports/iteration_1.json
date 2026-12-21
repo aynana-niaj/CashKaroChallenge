@@ -1,0 +1,46 @@
+{
+  "summary": "Frontend-only test (local-first app, no backend). Mobile viewport 390x844 against the public preview URL, 6 Playwright runs. These all work: onboarding (name, size chips 5/10/20, allow, 'Not now'), the Today greeting and batch-progress-label, the streak chip and stats sheet, the Review buttons (keep, delete, later sheet with 1/7/30/365 options and the remember checkbox, the remembered Later choice skipping the sheet), undo, the count updating, fullscreen preview (close button and tap to close), and finishing a pile -> done screen ('Done for today', '1-day streak', Sort another pile, Back to home). Bin works: restore, delete for good via the confirm sheet, and the deleted/freed stats go up. Library works: search 'bills' shows the Bills collection, a nonsense search shows the empty state, the All/To review/Reviewed counts change, Saved for later lists snoozed items, the Camera album has filter chips, and the 'Sort 5 from here' button starts a pile. Settings works: name changes the greeting, batch size chips, Later value and reset. State survives a page reload. Main bugs: (1) the Viewer screen shows no image because each page has 0 height on web, and (2) the Viewer does not move to the next item after Keep/Delete/Later, so the next tap acts on the same item again. Dragging the review card in Playwright did not count as a swipe. Deprecated API: expo-router/unstable-native-tabs. No page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Viewer FlatList page", "issue": "Each viewer page (viewer-page-N) and its content container have 0 height on web, so the image/media is invisible (black screen). Only the header and the action buttons show. The Pressable has style={{ width }} but no height, and its children are absoluteFill. Fix: style={{ width, height }} using useWindowDimensions, or give the FlatList contentContainer flexGrow:1. Reference: /app/frontend/app/viewer.tsx:85", "testID": "viewer-page-0", "priority": "HIGH"},
+      {"component": "Viewer advance after action", "issue": "After Keep/Delete/Later the viewer stays on the same item (header '2 of 11', status changes to 'Kept'). advance() only calls scrollToIndex and relies on onMomentumScrollEnd to update `current`. That event does not fire for programmatic scrolls on web (and is not reliable on native), so the next action is applied to the same item again: keep, then delete, binned the same photo. Fix: call setCurrent(current+1) in advance(). Reference: /app/frontend/app/viewer.tsx:47-49,83", "testID": "review-keep-button (viewer)", "priority": "HIGH"},
+      {"component": "Review swipe gesture (web)", "issue": "A mouse drag of ±170px on review-card did not register as keep/delete in Playwright (count stayed 1/5). The buttons work. This may only affect RNGH on web/Playwright; check on a device.", "testID": "review-card", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Done -> Back to home", "issue": "done-home-button calls router.replace('/(tabs)') while a (tabs) screen is already at the bottom of the stack. This creates a duplicate Today screen: two bin-shortcut elements, one hidden, so Back/hardware back lands on another Today. Use router.dismissTo('/(tabs)'), or router.back() if the stack allows it. Same pattern in done.tsx:70. Reference: /app/frontend/app/done.tsx:73", "affected_testIDs": ["done-home-button", "bin-shortcut", "greeting"]},
+      {"flow": "Undo scope", "issue": "undoStack lives in the global store, so decisions made in the Viewer can be undone from the Review undo button. Undo also does not roll back the streak or the daily-done state if it undoes the last item of the pile. Reference: /app/frontend/src/store/sift.tsx:287,293-314", "affected_testIDs": ["review-undo-button"]},
+      {"flow": "Sort another pile", "issue": "Starting an extra pile replaces the daily batch, so the Today card goes from 'Done for today' back to '0 of 5'/'Start'. Users may think today's pile was reset. Consider showing the done state or labelling it as an extra pile.", "affected_testIDs": ["batch-progress-label", "done-another-button"]}
+    ],
+    "design_issues": [
+      {"screen": "Saved for later / collection header", "issues": ["Pluralization: shows '1 items'"]},
+      {"screen": "Onboarding / Library filter chips", "issues": ["Chip height is 36px with no hitSlop, below the 44pt touch target (onboarding-size-*, library-filter-*, collection-filter-*, settings-batch-*)"]}
+    ],
+    "react_native_issues": [
+      {"component": "expo-router/unstable-native-tabs", "issue": "Deprecated import; Metro warns 'expo-router/unstable-native-tabs is deprecated. Use expo-router/native-tabs instead'. Reference: /app/frontend/app/(tabs)/_layout.tsx:2"},
+      {"component": "Reanimated layout animation + transform", "issue": "Repeated warning 'Property [transform] may be overwritten by a layout animation' (likely the entering/exiting FadeIn on an Animated.View that also has a transform, e.g. the review card or toast). Wrap it in a separate Animated.View."}
+    ]
+  },
+  "test_report_links": ["/app/test_reports/iteration_1.json"],
+  "action_items": [
+    "HIGH: Fix the viewer page height: app/viewer.tsx:85 Pressable style={{ width, height }} (use height from useWindowDimensions)",
+    "HIGH: Fix viewer advance(): call setCurrent(i => Math.min(i+1, list.length-1)) together with scrollToIndex (app/viewer.tsx:47)",
+    "MEDIUM: done.tsx: use router.dismissTo('/(tabs)') (or dismissAll + replace) instead of router.replace('/(tabs)') to avoid duplicate Today screens",
+    "Migrate import to 'expo-router/native-tabs' in app/(tabs)/_layout.tsx",
+    "Scope undo to the review session (clear undoStack when the review screen mounts or when deciding from the Viewer); roll back the streak when undoing the item that finished the pile",
+    "Minor: fix the '1 items' pluralization; add hitSlop to chips so touch targets reach 44pt; fix the Reanimated transform/layout-animation warning",
+    "Verify swipe gestures on a device (could not trigger them via a Playwright mouse drag on web)"
+  ],
+  "critical_code_review_comments": [
+    "viewer.tsx relies on onMomentumScrollEnd to sync `current`, which is fragile; update it from viewability or directly in advance()",
+    "sift.tsx restore() counts restored items as 'kept' in stats, so stat-kept goes up without a user Keep (seen: kept=3 after 2 keeps + 1 restore). Confirm this is intended.",
+    "sift.tsx undo uses the undoStack from closure plus a setState updater. Fast double taps could undo the same entry twice; consider a ref."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (no backend)", "frontend": "~88% (37/42 checks passed; failed: viewer media rendering, viewer advance, swipe drag, duplicate Today screen in stack, pluralization)"},
+  "seed_data_creation": "None. All state is in the browser's localStorage in fresh Playwright contexts.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Each browser_automation call is a fresh context, so onboard first (onboarding-name-input -> onboarding-next-button -> onboarding-size-5 -> onboarding-size-next -> onboarding-allow-button). Stacked screens keep hidden duplicates in the DOM, so use the '[data-testid=\"x\"]:visible' selector. Viewer action buttons reuse review-keep/delete/later-button testIDs. Album testIDs: library-album-source-{camera,screenshots,downloads,whatsapp,instagram,pins}; collections: collection-tag-{bills,...}. Retest the viewer image rendering and advance after the fix.",
+  "rca_of_issue": "Viewer black screen: the horizontal FlatList content container in react-native-web does not stretch its children to the list height; the page Pressable only has a width and its children are absolutely positioned, so measured height is 0 (DOM heights: page 0, container 0, scroller 844). Viewer not advancing: scrollToIndex does not trigger onMomentumScrollEnd, so `current` is never updated."
+}

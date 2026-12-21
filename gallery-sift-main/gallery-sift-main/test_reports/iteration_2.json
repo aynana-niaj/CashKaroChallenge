@@ -1,0 +1,31 @@
+{
+  "summary": "Frontend-only test (local-first app, sample demo media on web) at 390x844 on the public preview URL, 7 Playwright runs. Every requested flow works. Onboarding: the name field is a 40px pill inside a 48px touch area with 14px text; next, size and allow all work. Tab bar: pills are 40px tall with 8px corners inside a 48px black bar, and switching tabs works. Today: batch-card has 16px corners, start-review-button is 40px, settings-button is 48x48 with a 20px gear, and the pile images have no border. Review: the Later button shows a double-up-arrow icon. Later via later-option-7 keeps the count at 1/10 and the progress bar at 0%, puts a new photo in that slot and shows a toast. Undo after Later brings back the original photo. Keep and Delete move the count forward (2/10, 3/10). The done screen appeared only after 10 keeps/deletes, with 2 Laters in between. The info pill ('Camera · Dec 3, 2026') is centred on the card (centre offset 0px). Fullscreen: Ask AI does nothing. Search web shows lens-consent the first time; Cancel closes it and the consent shows again on the next tap. Continue opens https://lens.google.com/uploadbyurl?url=<encoded image uri> in a new window. The second time there is no consent. Info shows the name, date, album, size ('about 3.6 MB'), dimensions and type, plus length for videos. info-open-gallery is hidden on web. Tapping the backdrop closes the panel, and both fullscreen-tap-close and fullscreen-close-button go back to the card. Library search filters ('pet' -> Pets, 'cam' -> Camera, nonsense -> No matches). settings-name-input updates the greeting, and the privacy line text is correct. Secondary text renders as rgb(213,213,213). Viewer regression: the image shows and Keep moves from 1 of 11 to 2 of 11 with a new image. No page errors. No deprecated packages (expo-av, expo-barcode-scanner, expo-background-fetch) found.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "TextField (web)", "issue": "The browser's default focus outline draws a square 48px-high box around the TextInput. It sticks out of the 40px rounded pill field, visible on the onboarding name field and the library search. Fix: add outlineStyle:'none' / outlineWidth:0 to the input on web. Reference: /app/frontend/src/components/TextField.tsx:38", "testID": "onboarding-name-input, library-search-input", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "FullscreenPreview (video)", "issues": ["Videos have no tap-to-close (only the X button), unlike photos. Probably on purpose so the player controls work, but it behaves differently from photos.", "Sample video VID_20240100.mp4: the Info panel shows Length 0:06 but the web player shows 0:05 (demo duration metadata doesn't match the file)."]},
+      {"screen": "Library search", "issues": ["Search only matches collection/album labels, so 'dog' finds nothing even though there is a Pets collection. Optional UX improvement."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "LOW: Turn off the web focus outline on TextField's TextInput so it doesn't stick out of the 40px pill (TextField.tsx:38).",
+    "LOW (optional): Make sample video durations match the actual clips so Info > Length matches the player."
+  ],
+  "critical_code_review_comments": [
+    "sift.tsx decide(): if Later is chosen and no unreviewed items are left, the item is removed from batch.ids, so the total N shrinks by one. This is intended as a fallback but differs from the 'total stays N' rule; it was not reachable with the demo data.",
+    "On web, Search web sends the remote image URL to Lens. In headless automation Google redirects to google.com/sorry (anti-bot), which is expected and not an app bug."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100% of requested flows (1 low-severity visual issue)"},
+  "seed_data_creation": "None (local AsyncStorage per browser context; used name TEST_Alex/TEST_Sam)",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Each browser_automation call is a fresh context: onboard via onboarding-name-input -> onboarding-next-button -> onboarding-size-next -> onboarding-allow-button. Batches are random; the first card may be a video (no fullscreen-tap-close for videos). To capture the Lens URL, override window.open before tapping lens-consent-continue. Use :visible selectors on stacked screens.",
+  "rca_of_issue": ""
+}

@@ -1,0 +1,17 @@
+{
+  "summary": "Iteration 5 frontend retest at 390x844, buttons only, fresh localStorage. FIX verified: pile size 10, keep 4, back, open Videos (3 items), tap collection-sort-button. review-count 5/10. Tapping Later then later-option-7 four times kept it at 5/10 each time, with a replacement drawn from the whole gallery. 6 more keeps took it to 10/10, and only then did done-screen show 'Done for today' (4+6 = 10 keeps). Regression passed: Later in a normal daily pile stays at 1/10 three times and the card changes each time. 10 keeps lead to 'Done for today'. done-another-button ('Sort another pile') opens Pile 2. Finishing Pile 2 shows the 'Pile 2 sorted' toast and moves to Pile 3 with no done screen. Code check: decide() in src/store/sift.tsx:315 now falls back to the whole gallery when batch.daily is set and the collection pool is empty. No deprecated Expo packages were checked or changed in this iteration.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [".screenshots/it5_later.jpg", ".screenshots/it5_done.jpg", ".screenshots/it5_pile.jpg"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Minor, carried over from iteration 4: in flow mode with sessionExtra === 0, review.tsx goBack uses router.back(), which may land on the screen underneath instead of Today."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None (local-first, localStorage only)",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Onboarding: onboarding-name-input -> onboarding-next-button -> onboarding-size-next (default 10) -> onboarding-allow-button. Videos collection has 3 items. Clear localStorage before each run.",
+  "rca_of_issue": "Iteration 4 bug: the Later swap only drew from batch.pool, which was the collection. Fixed at sift.tsx:315 by falling back to the whole gallery for daily batches."
+}
