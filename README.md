@@ -24,40 +24,39 @@ As storage costs rise, users often resort to buying more space, subscribing to c
 
 The experience begins with a simple promise: a lighter phone and a calmer mind. The home screen gives users a quick overview of their daily sorting task, along with their collections and progress.
 
-**![Welcome screen introducing the app's goal of creating a lighter phone and a calmer mind through daily decluttering.](App Screenshots/0_Begin.jpeg)
-**
+![Welcome screen introducing the app's goal of creating a lighter phone and a calmer mind through daily decluttering.](App%20Screenshots/0_Begin.jpeg)
 
-**[Screenshot: Home Screen – Daily Sorting Card and Collections]**
+![Home dashboard displaying the daily sorting task, a preview of the media pile and user collections.](App%20Screenshots/1_Home.png)
 
 ### 2. Your gallery, organised in one place
 
 The Library gives users a view of their media, making it easier to browse and revisit items without getting lost in an endless camera roll.
 
-**[Screenshot: Library]**
+![Media library showing the user's gallery in an organised, browsable view.](App%20Screenshots/2_Library.png)
 
 ### 3. Find what you've forgotten
 
 Not everything in a gallery is a memory. Bills, receipts, references and screenshots often get buried under hundreds of other images. Search helps users bring relevant media back into view, such as billing-related images.
 
-**[Screenshot: Search – Billing-related Images]**
+![Search results displaying billing-related images retrieved from the user's gallery.](App%20Screenshots/2b_Search.png)
 
 ### 4. Decide what deserves to stay
 
 Users can shortlist items for later instead of having to make an immediate decision. A bottom sheet presents the available actions, allowing users to choose what happens to an image. Items selected for later can be revisited rather than forgotten in the gallery.
 
-**[Screenshot: Shortlist for Me – Action Bottom Sheet]**
+![Daily pile](App%20Screenshots/3_Image.png)
 
-**[Screenshot: Select for Later]**
+![Image selection screen showing the option to save an item for a later review.](App%20Screenshots/5_Showlater.png)
 
-**[Screenshot: Follow-up Bottom Sheet / Confirmation]**
+![Bottom sheet confirming the selected action and guiding the user through the next step.](App%20Screenshots/5_Showlater.png)
 
 ### 5. Build consistency, one day at a time
 
 Once the day's sorting is complete, users see a completion screen. Streaks add a gentle nudge to return regularly, turning an otherwise tedious task into a repeatable habit.
 
-**[Screenshot: Done for Today – Success Screen]**
+![Daily completion screen celebrating the user's progress after finishing their sorting goal.](App%20Screenshots/7_Don%20fo%20today.png)
 
-**[Screenshot: Active Streak – Streak Bottom Sheet]**
+![Streak details showing the user's ongoing consistency with daily gallery decluttering.](App%20Screenshots/8_Streak.png)
 
 ### 6. Make your library work for you
 
