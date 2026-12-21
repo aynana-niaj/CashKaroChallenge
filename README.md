@@ -102,8 +102,8 @@ Beyond finding images, contextual actions let users explore individual items fur
 <table>
   <tr>
     <td align="center" valign="top">
-      <a href="App%20Screenshots/2b_Search.png">
-        <img src="App%20Screenshots/2b_Search.png" height="450" alt="AI-powered gallery search surfacing relevant media through keywords." />
+      <a href="App%20Screenshots/3b_Image Details.png">
+        <img src="App%20Screenshots/3b_Image Details.png" height="450" alt="AI-powered gallery search surfacing relevant media through keywords." />
       </a>
     </td>
     <td align="center" valign="top">
