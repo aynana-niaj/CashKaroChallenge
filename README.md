@@ -12,9 +12,9 @@ Our phone galleries have become digital dumping grounds. Thousands of photos, sc
 
 As storage costs rise, users often resort to buying more space, subscribing to cloud storage or transferring media to external drives, carrying the clutter along with them.
 
-**What if decluttering your gallery didn't have to be a weekend-long task?**
+**What if decluttering your gallery didn't have to be a months-long task?**
 
-[App Name] turns it into a small, manageable daily habit. Instead of asking users to sort through their entire gallery, it brings a handful of items forward each day, helping them gradually make space for what matters.
+Sift turns it into a small, manageable daily habit. Instead of asking users to sort through their entire gallery, it brings a handful of items forward each day, helping them gradually make space for what matters.
 
 ---
 
@@ -35,6 +35,11 @@ The experience begins with a simple promise: a lighter phone and a calmer mind. 
     <td valign="top">
       <a href="App%20Screenshots/1_Home.jpeg">
         <img src="App%20Screenshots/1_Home.jpeg" width="320" alt="Home dashboard displaying the daily sorting task, a preview of the media pile and user collections." />
+      </a>
+    </td>
+    <td>
+      <a href="App%20Screenshots/3_Image.png">
+        <img src="App%20Screenshots/3_Image.png" width="320" alt="An image opened from the Daily Sorting pile." />
       </a>
     </td>
   </tr>
