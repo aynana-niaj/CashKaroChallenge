@@ -45,31 +45,72 @@ The experience begins with a simple promise: a lighter phone and a calmer mind. 
 
 The Library gives users a view of their media, making it easier to browse and revisit items without getting lost in an endless camera roll.
 
-![Media library showing the user's gallery in an organised, browsable view.](App%20Screenshots/2_Library.png)
+<table>
+  <tr>
+    <td>
+      <a href="App%20Screenshots/2_Library.png">
+        <img src="App%20Screenshots/2_Library.png" height="700" alt="Media library showing the user's gallery in an organised, browsable view." />
+      </a>
+    </td>
+  </tr>
+</table>
 
 ### 3. Find what you've forgotten
 
 Not everything in a gallery is a memory. Bills, receipts, references and screenshots often get buried under hundreds of other images. Search helps users bring relevant media back into view, such as billing-related images.
 
-![Search results displaying billing-related images retrieved from the user's gallery.](App%20Screenshots/2b_Search.png)
+<table>
+  <tr>
+    <td>
+      <a href="App%20Screenshots/2b_Search.png">
+        <img src="App%20Screenshots/2b_Search.png" height="700" alt="Search results displaying billing-related images retrieved from the user's gallery." />
+      </a>
+    </td>
+  </tr>
+</table>
 
 ### 4. Decide what deserves to stay
 
 Users can shortlist items for later instead of having to make an immediate decision. A bottom sheet presents the available actions, allowing users to choose what happens to an image. Items selected for later can be revisited rather than forgotten in the gallery.
 
-![Daily pile](App%20Screenshots/3_Image.png)
-
-![Image selection screen showing the option to save an item for a later review.](App%20Screenshots/5_Showlater.png)
-
-![Bottom sheet confirming the selected action and guiding the user through the next step.](App%20Screenshots/5_Showlater.png)
+<table>
+  <tr>
+    <td>
+      <a href="App%20Screenshots/3_Image.png">
+        <img src="App%20Screenshots/3_Image.png" height="700" alt="Daily pile" />
+      </a>
+    </td>
+    <td>
+      <a href="App%20Screenshots/5_Showlater.png">
+        <img src="App%20Screenshots/5_Showlater.png" height="700" alt="Image selection screen showing the option to save an item for a later review." />
+      </a>
+    </td>
+    <td>
+      <a href="App%20Screenshots/5_Showlater.png">
+        <img src="App%20Screenshots/5_Showlater.png" height="700" alt="Bottom sheet confirming the selected action and guiding the user through the next step." />
+      </a>
+    </td>
+  </tr>
+</table>
 
 ### 5. Build consistency, one day at a time
 
 Once the day's sorting is complete, users see a completion screen. Streaks add a gentle nudge to return regularly, turning an otherwise tedious task into a repeatable habit.
 
-![Daily completion screen celebrating the user's progress after finishing their sorting goal.](App%20Screenshots/7_Don%20fo%20today.png)
-
-![Streak details showing the user's ongoing consistency with daily gallery decluttering.](App%20Screenshots/8_Streak.png)
+<table>
+  <tr>
+    <td>
+      <a href="App%20Screenshots/7_Don%20fo%20today.png">
+        <img src="App%20Screenshots/7_Don%20fo%20today.png" height="700" alt="Daily completion screen celebrating the user's progress after finishing their sorting goal." />
+      </a>
+    </td>
+    <td>
+      <a href="App%20Screenshots/8_Streak.png">
+        <img src="App%20Screenshots/8_Streak.png" height="700" alt="Streak details showing the user's ongoing consistency with daily gallery decluttering." />
+      </a>
+    </td>
+  </tr>
+</table>
 
 ### 6. Make your library work for you
 
