@@ -1,0 +1,27 @@
+{
+  "summary": "Iteration 4 frontend retest at 390x844 using buttons only, with a fresh localStorage for each run. All 4 fixes from iteration 3 work as asked. FIX1: pile size 10, keep 4, back, open Videos (3 items), tap 'Sort from here'. review-count shows 5/10. It counts up to 10/10 and the done screen says 'Done for today' only after 10 keeps. FIX2: when Videos had nothing left, done-another-button read 'Sort another pile' and opened Pile 2. With pile size 5, keep 1 and then sort from Nature (7 items): the button read 'Continue sorting Nature' while Nature still had unsorted items. FIX3: extra-mile-home ('Back to home') after extra sorting from a collection landed on Today with the greeting visible at '/'. Closing the 'All sorted here' sheet by tapping the backdrop also landed on Today. FIX4: the streak-chip box measures 55.4x31.97px, so 32px including the stroke. Regression checks passed: the collection button reads 'Sort from here'. done-another-button is primary (filled) and done-home-button is secondary (outline). bin-restore-button opens bin-restore-sheet and restoring 1 selected item works. In extra sorting from the whole gallery, finishing a pile shows the 'Pile 2 sorted' toast and moves to Pile 3 with no done screen. One new issue: tapping Later in a daily pile that was topped up from a small collection makes the daily goal smaller (5/10 -> 5/9 -> 5/8 -> 5/7). No deprecated Expo packages were checked or changed in this iteration.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Daily pile continued from a small collection, then Later", "issue": "Tapping Later (later-option-7) makes the daily goal smaller: 5/10 -> 5/9 -> 5/8 -> 5/7, even though the whole gallery still has plenty of unsorted items. Cause: decide() in src/store/sift.tsx:312 looks for the replacement in candidates(..., batch.pool, ...), and batch.pool is still the Videos ids. After the top-up all Videos ids are already in batch.ids, so nothing is found and the slot is dropped (line 316). This cuts against FIX1's goal of keeping the daily pile at batchSize.", "affected_testIDs": ["review-later-button", "review-count", "later-option-7"]}
+    ],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [".screenshots/fix1_count.jpg", ".screenshots/fix2_done.jpg", ".screenshots/fix3a.jpg", ".screenshots/fix3b_sheet.jpg", ".screenshots/fix3b_after.jpg", ".screenshots/bin_restore.jpg"],
+  "action_items": [
+    "src/store/sift.tsx decide(), Later branch (~line 312): for daily batches, when candidates(batch.pool) is empty, take the replacement from the whole gallery (candidates(s, undefined, new Set(batch.ids))) before dropping the slot. That way Later does not shrink a daily goal that was topped up. An alternative is to look across the whole gallery whenever batch.daily is set."
+  ],
+  "critical_code_review_comments": [
+    "review.tsx goBack: in flow mode with sessionExtra === 0, router.back() is used. After done -> replace('/review'), back returns to whatever screen is underneath (for example the collection screen), not Today. This is minor and may be intended.",
+    "startSorting stores pool/label on the daily batch after the top-up, so the swap logic and the done-screen poolLeft check still use only the collection's pool. The done screen handles this correctly. decide()'s Later swap does not (see the integration issue)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "95% (all 4 requested fixes and 5 regression checks pass; 1 new related edge case)"},
+  "seed_data_creation": "None. All state is local in browser localStorage and was cleared for each run (name TEST_Ana).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Onboard with onboarding-name-input, onboarding-next-button, an optional onboarding-size-5 chip, onboarding-size-next, onboarding-allow-button. Collections on Today use testIDs collection-tag-<key> (videos 3 items, nature 7). The extra-mile sheet backdrop is extra-mile-sheet-backdrop; clicking at (195,100) also works. Bin: bin-shortcut or tab-library -> library-bin-row. To reproduce the Later bug: pile size 10, keep 4, back, open Videos, Sort from here, then tap Later 3 times.",
+  "rca_of_issue": "Later swap is limited to batch.pool. After the daily top-up the collection's ids are all in batch.ids, so the swap finds nothing and drops the slot, and the daily goal shrinks by 1 each time."
+}

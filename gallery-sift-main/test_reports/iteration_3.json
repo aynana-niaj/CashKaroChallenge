@@ -1,0 +1,51 @@
+{
+  "summary": "Frontend-only test of the 8 feedback items plus regression at 390x844 on the Expo web preview, using fresh localStorage and demo media (28 items). Of the 13 checks, 12 passed and 1 passed with edge-case bugs. Items 1-4, 5a-5d, 6, 7 and 8 work as requested, and Later and undo still work. Found 1 medium bug (continuing today's pile from a small collection makes the daily goal smaller), 1 medium UX bug (the 'Continue sorting <X>' button shows even when that collection has nothing left) and 2 minor issues. No deprecated Expo packages found (expo-av, expo-barcode-scanner and expo-background-fetch are not used).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Done screen CTA after continuing from an exhausted collection", "issue": "Kept 4 in the daily pile, then continued from Videos (2 left), so the collection ran out. The done-screen still showed the primary button 'Continue sorting Videos'. Tapping it quietly sends the user back to Today with no feedback, because startSorting returns false and done.tsx calls router.dismissTo. The button should fall back to 'Sort another pile' (whole gallery) or be hidden when the pool has nothing left. Reference: app/done.tsx:66-70", "testID": "done-another-button", "priority": "MEDIUM"},
+      {"component": "Extra-mile sheet 'Back to home'", "issue": "When extra sorting starts from a collection screen, extra-mile-home calls router.back() and lands on the collection screen (/collection/tag-nature), not Today, even though the button says 'Back to home'. The same happens when the 'All sorted here' sheet is closed with the backdrop. Reference: app/review.tsx:223,242", "testID": "extra-mile-home", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "5a continuing today's pile from a small collection", "issue": "In startSorting, if the collection has fewer unreviewed items than the pile still needs, batch.ids becomes done + fresh. The daily goal gets smaller: after 4 keeps, continuing from Videos showed 5/6, and 'Done for today' plus the streak came after only 6 items instead of 10. Expected: fill the rest of the pile from the whole gallery, or keep the target at 10. Reference: src/store/sift.tsx startSorting (need/fresh slice ~line 262-266)", "affected_testIDs": ["review-count", "collection-sort-button", "done-screen"]}
+    ],
+    "design_issues": [
+      {"screen": "Today header", "issues": ["streak-chip renders at 34.4px total: the 32px fill plus a 1.2px gradient stroke on each side. If the chip should be 32px including the stroke, set the fill height to 29.6. It sits flush against settings-button (chip right edge = 326 = settings left edge, gap 0). Reference: src/components/StreakChip.tsx:38-44"]},
+      {"screen": "Bin empty state", "issues": ["bin-empty is centred within the list area below the header: its centre is at y=442 against a viewport centre of 422, about 20px low. This looks fine; mention only if exact viewport centring is required."]}
+    ],
+    "react_native_issues": []
+  },
+  "verified_passing": [
+    "1) streak-chip and settings-button (48x48) touch with no gap",
+    "2) Today collection-tag-* tiles show only the title (Bills, Documents...). Library search collections (library-collection-tag-*) show only the title. library-album-source-* tiles still show counts (Camera 11, Downloads 4...)",
+    "3) After the daily goal, Today shows '0 of 10' on the left and 'Pile 2' on the right on the same row (y 96 vs 99), then later '3 of 10' with 'Pile 3'",
+    "4) collection-sort-button text is exactly 'Sort from here'",
+    "5a) Kept 4, went back, opened Nature, tapped Sort from here: 5/10. Kept up to 10: 'Done for today', with done-another-button reading 'Continue sorting Nature'",
+    "5b) Extra sorting starts at 1/10 Pile 2. After 10 keeps there was no done screen, the toast 'Pile 2 sorted' appeared, and the count reset to 1/10 Pile 3. The checkpoint at 50 could not be reached with demo data",
+    "5c) Back with 0 extra decisions goes straight to Today. After 1 extra keep, extra-mile-sheet shows 'You went the extra mile' with '1 more sorted beyond today's goal'. Keep sorting closes it, and Back to home returns to Today when started from Today",
+    "5d) When the Nature pool runs out in extra sorting, the sheet shows 'All sorted here' with only Back to home",
+    "6) done-another-button is filled (rgb 231,231,231) and done-home-button is outlined (transparent background, 1px border)",
+    "7) bin-restore-button 'Restore all' opens bin-restore-sheet. Cancel kept all 3 items and confirm restored them (0 left). bin-delete-button opens bin-confirm-sheet ('Delete 3 items for good?')",
+    "8) bin-empty shows the image, title and body, centred",
+    "Regression: Later left the count at 1/10, delete moved it to 2/10, and undo brought it back to 1/10"
+  ],
+  "test_report_links": [],
+  "action_items": [
+    "Fix startSorting in src/store/sift.tsx so the daily pile doesn't shrink when the chosen collection has fewer items than needed: fill the rest from the whole gallery or keep the target at batchSize.",
+    "In done.tsx, only show 'Continue sorting <label>' when batch.pool still has unreviewed items; otherwise show 'Sort another pile' (whole gallery) or give feedback instead of quietly dismissing.",
+    "In review.tsx, make extra-mile-home (and the 'empty' sheet onClose) use router.dismissTo('/(tabs)') so 'Back to home' always goes to Today.",
+    "Optional: confirm whether the streak chip should be 32px including the stroke (currently 34.4px)."
+  ],
+  "critical_code_review_comments": [
+    "Every review screen (review.tsx) is still under 300 lines and the store is 457 lines, so no file needs splitting.",
+    "sessionExtra uses a ref taken at mount, so undoing every extra decision makes back skip the sheet. This is correct.",
+    "In daily mode, Later with no substitute available also drops a slot (ids.filter). This is intended, but it shrinks the daily goal too."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "92% (12/13 checks fully pass; 5a passes the main flow but has an edge-case bug)"},
+  "seed_data_creation": "None. Only browser localStorage was used, and each run started fresh.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Each browser_automation call starts a fresh context, so onboard inside every script (name input, next, size-next, allow). Demo collections are small (Bills 3, Documents 3, People 4, Nature 7, Pets 3, Food 3, Videos 3). After the daily goal, Today shows start-another-button for extra sorting. Later sheet options: later-option-1/7/30/365.",
+  "rca_of_issue": "Pile shrink: startSorting builds next.ids = [...b.done, ...fresh] where fresh = candidates(pool).slice(0, need). If the pool has fewer than 'need' items, ids.length < batchSize and finishedBatch fires early. Reproduce: fresh state, Start, keep 4, back, open Videos, Sort from here: review-count shows 5/6 and the done screen appears after 2 more keeps."
+}

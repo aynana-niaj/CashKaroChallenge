@@ -1,0 +1,203 @@
+{
+  "app_name": "Sift",
+  "personality": "1 iOS-Native Clean structure with 6 Glass / Luxe surfaces",
+  "personality_one_liner": "A calm, lightweight, and immersive digital gallery decluttering experience centered on the ikigai of space.",
+  "color": {
+    "surface": "#0F0F0F",
+    "onSurface": "#FCFBFB",
+    "surfaceSecondary": "#1C1C1E",
+    "onSurfaceSecondary": "#FCFBFB",
+    "surfaceTertiary": "#282828",
+    "onSurfaceTertiary": "#FCFBFB",
+    "surfaceInverse": "#E7E7E7",
+    "onSurfaceInverse": "#232124",
+    "brand": "#FF6200",
+    "brandPrimary": "#EB5439",
+    "onBrandPrimary": "#FCFBFB",
+    "brandSecondary": "#7E32D0",
+    "onBrandSecondary": "#FCFBFB",
+    "brandTertiary": "#207509",
+    "onBrandTertiary": "#FCFBFB",
+    "success": "#14B024",
+    "onSuccess": "#FCFBFB",
+    "warning": "#FFF9CE",
+    "onWarning": "#956A13",
+    "error": "#FFE9E9",
+    "onError": "#CA0000",
+    "border": "#646264",
+    "borderStrong": "#D5D5D5",
+    "divider": "#282828",
+    "muted": "#D5D5D5"
+  },
+  "typography": {
+    "displayFontFamily": "Geist",
+    "textFontFamily": "Geist",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous vertical breathing room for photos. Soft and squircle-like padding on elements.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "0",
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use blur on the bottom tab bar and 'For later' bottom sheet to keep the feel immersive",
+      "Apply slight frosted glass overlay over swipeable photo cards to bring text forward without obscuring the image"
+    ],
+    "dont's": [
+      "Don't use glass on solid data buttons like Keep/Delete outlines",
+      "Avoid heavy blurs on dense grids in Library view"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Today/Home",
+      "purpose": "Dashboard showing current streak and entry point for daily decluttering batch, alongside smart categorization tags.",
+      "states": {
+        "loading": "Skeleton UI for tag grids and daily batch card.",
+        "empty": "No items to declutter - celebrate with a calm illustration.",
+        "error": "Failed to load gallery data, with a retry button."
+      },
+      "layout": "Header row with 'Hey, <Name>', dynamic streak chip, and settings gear. A prominent daily batch card (e.g. '3 of 10') featuring a stacked photo illustration and a 'Continue' primary CTA. Below it, a 'Tags' grid (masonry-lite or standard 2-col tiles) for categories like Documents, QR codes, etc."
+    },
+    {
+      "name": "Review",
+      "purpose": "The core Tinder-style swipe interface to quickly review today's batch of photos and videos.",
+      "states": {
+        "loading": "Spinner centered over a dark backdrop.",
+        "empty": "N/A - handled by Done for today.",
+        "error": "Image failed to load, retry prompt overlaid."
+      },
+      "layout": "Top progress bar indicating batch progress. Back arrow. Center is a 3:4 or full-bleed swipeable card. Drag right reveals a purple glow edge (Keep); drag left reveals a coral glow edge (Delete). Bottom anchored action bar with three outline buttons: Delete, For Later, Keep (they fill when pressed/selected)."
+    },
+    {
+      "name": "For Later",
+      "purpose": "Bottom sheet to temporarily snooze a photo or video.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Pulls up over the Review screen. Contains chip selections (1 day, 1 week, 1 month, 1 year) and a checkbox (accent: #EB5439) for 'remember my choice'. Submit button below."
+    },
+    {
+      "name": "Done For Today",
+      "purpose": "Celebration screen closing out the daily loop, promoting consistency.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Centered calming illustration (zen stones or similar). 'Start another batch' outline button and 'Back to home' primary button."
+    },
+    {
+      "name": "Library",
+      "purpose": "Standard gallery viewer by source, with reviewed vs. unreviewed filters.",
+      "states": {
+        "loading": "Skeleton grids for source albums.",
+        "empty": "No photos found.",
+        "error": "Permission denied error with re-prompt."
+      },
+      "layout": "Search bar at top, filter icon. A 2-3 column grid of albums (Camera, Screenshots, Downloads, WhatsApp). A tab or segment control to filter 'Reviewed' vs 'Unreviewed'."
+    },
+    {
+      "name": "Bin",
+      "purpose": "Manage recently deleted items with the ability to restore or empty.",
+      "states": {
+        "loading": "Spinner.",
+        "empty": "Empty bin with a mist/forest graphic and calm text.",
+        "error": "Failed to delete from device."
+      },
+      "layout": "Grid of images flagged for deletion. Multi-select capability. Sticky bottom bar with 'Restore' and 'Empty Bin'."
+    },
+    {
+      "name": "Onboarding",
+      "purpose": "Set up user name, preferred daily batch size, and secure gallery permissions.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Minimalist full-bleed background (e.g. bonsai tree). Clean typographic steps asking for Name, then pills for 5/10/20 batch size, followed by the permission grant button."
+    },
+    {
+      "name": "Streak / Progress Sheet",
+      "purpose": "Gamification bottom sheet showing storage saved and consistency stats.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Large numeric metrics (Days Streak, Items Deleted, Storage Freed) displayed with orange and green accent text."
+    }
+  ],
+  "images": {
+    "done_for_today": {
+      "url": "https://images.unsplash.com/photo-1755375478369-f0d865a7937d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHx6ZW4lMjBzdG9uZXMlMjBkYXJrJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3OTc3OTI4NzB8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Pile of smooth zen stones on a dark surface"
+    },
+    "onboarding_bg": {
+      "url": "https://images.pexels.com/photos/9456717/pexels-photo-9456717.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Minimalist bonsai tree against a textured dark backdrop"
+    },
+    "empty_bin": {
+      "url": "https://images.pexels.com/photos/34169562/pexels-photo-34169562.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Ethereal view of mist-covered trees in a dense forest"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the dark mode only configuration requested by the user. Background must be #0F0F0F.",
+    "Implement the custom gradients EXACTLY as requested using expo-linear-gradient. DO NOT deviate. Delete button gradient: #FF6151 -> #EB5439. Keep button gradient: #591FDB -> #7E32D0. Green gradient (if needed): #207509 -> #4B9641.",
+    "Streak chip implementation: Must have a coral stroke gradient (#FC7D66 -> #ED583E), an inner fill of #FF6200 at 20-30% opacity, and #FF6151 text label. Include a fire icon (Phosphor).",
+    "Review Screen Swipe Logic: Card swiping must feature edge-glow animations. Swiping right should render a PURPLE glow on the right edge (Keep). Swiping left should render a CORAL glow on the left edge (Delete). Do not use the banned NO PURPLE rule here, because the user EXPLICITLY requested it.",
+    "Bottom Action Bar in Review: The 'Delete', 'For later', and 'Keep' buttons should start as Outline style. When selected/activated via gesture or tap, they should become filled.",
+    "Tags Pill: Must use a stroke of #646264 with label color #FCFBFB. Primary solid button should have background #E7E7E7 and text #232124.",
+    "Ensure 'Checkbox/Radio' accent color uses #EB5439.",
+    "Progress Bar: Track should be #E7E7E7. The fill uses #FB7C64 (orange) and #14B024 (green) to denote status.",
+    "Typography: Use Geist Medium for emphasis and headers, Geist Regular for body text. Enforce touch targets >= 44x44pt.",
+    "Include subtle haptics on card swipe release (success/commit), button taps, and tab changes.",
+    "Research insights: To mimic Tinder, the swipeable card should be 3:4 portrait or full-bleed, nested with scale ~0.95 for trailing cards. Utilize spring physics (damping ~0.7) for snapping back if the swipe threshold isn't reached."
+  ],
+  "haptics": {
+    "primary_button_tap": "light",
+    "swipe_commit_left": "medium",
+    "swipe_commit_right": "medium",
+    "tab_change": "light",
+    "checkbox_toggle": "light",
+    "snooze_sheet_open": "light",
+    "celebration_done": "success"
+  }
+}

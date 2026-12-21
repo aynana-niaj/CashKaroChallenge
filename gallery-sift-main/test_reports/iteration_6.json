@@ -1,0 +1,37 @@
+{
+  "summary": "Iteration 6, frontend only, Expo web at 390x844 with demo media. I checked 8 feedback items with Playwright: 7 pass and 1 partly fails. A2: the bin footer and the delete-confirm sheet buttons are NOT equal widths (198/148 and 190/140). The restore sheet buttons are equal (165/165) and the '1 item' singular text is correct. Passing: A1, A3, A4, B2, B3, B4, B5. No deprecated Expo packages detected (no expo-av, expo-barcode-scanner or expo-background-fetch).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Bin footer (bin.tsx:110-121)", "issue": "bin-restore-button is 198px wide and bin-delete-button is 148px. Both use flex:1 with flexBasis:0. But the Restore Button (Button.tsx base style) has paddingHorizontal 24 and a 1px border, while the custom delete Pressable (styles.delete) has neither. With box-sizing border-box, padding plus border (50px) is the floor of the flex base size, so Restore ends up 50px wider. I confirmed this by changing the padding in the browser: the widths move to match.", "testID": "bin-restore-button / bin-delete-button", "priority": "MEDIUM"},
+      {"component": "Bin confirm sheet (bin.tsx:153-158)", "issue": "Same cause: bin-confirm-cancel is 190px and bin-confirm-delete is 140px. The bin-restore-sheet buttons are equal (165/165) because both use <Button>.", "testID": "bin-confirm-cancel / bin-confirm-delete", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "verified_passing": [
+    "A1: after Keep and reopening the item, viewer-status reads 'Kept'. review-keep-button has the purple gradient (rgb(89,31,219) to rgb(126,50,208)). The check svg (18px, white) is visible and is the topmost element at its centre point. The Delete button uses the same DecisionButton code; it was not exercised filled because filling needs a drag.",
+    "A2 (partial): the subtitle reads '1 item · 4 MB' and the sheet titles read 'Restore 1 item?' / 'Delete 1 item for good?'. Restore sheet buttons are equal.",
+    "A3: after sorting all 28 items (pile plus extra sorting), Today shows the all-caught-up card with 'You've sorted every photo on your phone.' There is no start-another-button and no batch-card. next-return-label reads 'back tomorrow.' with a 1-day Later and 'back in 7 days.' with a 1-week Later.",
+    "A4: viewer-toast shows 'Kept' / 'Moved to bin' / 'Back in 1 week' with Undo underlined. Undo returns to item 1 of 11 and sets status back to 'Not reviewed' for all three choices.",
+    "B2: the name input is 8px below the 'YOUR NAME' label with no card container; the only background is the TextField's own.",
+    "B3: dropdown is 48px tall with a chevron. The sheet lists ask/1/7/30/365 and picking one updates settings-later-value. Save is disabled at first, enabled once something changes, and disabled again when the change is undone. Leaving with the back button without saving discards changes. Save applies name, pile size (the 20 chip is selected) and Later choice, and the greeting updates to 'Hey, Bobby'.",
+    "B4: 0 visible vertical scrollbars on onboarding (both steps), settings, bin and collection.",
+    "B5: the gap between batch-card and bin-shortcut is 16px, and also 16px from the all-caught-up card."
+  ],
+  "test_report_links": ["/app/tests/a3_sort_all.py", "/app/.screenshots/"],
+  "action_items": [
+    "bin.tsx: make the Delete button match the Button box model so flex:1 gives equal widths. Either add paddingHorizontal: space.xl, borderWidth: 1 and borderColor: colors.brandPrimary to styles.delete, or (cleaner and DRY) add a 'danger' variant to Button.tsx and use <Button variant='danger' style={styles.flex}> for both bin-delete-button and bin-confirm-delete."
+  ],
+  "critical_code_review_comments": [
+    "bin.tsx has two hand-built delete Pressables that copy Button styling. A danger variant on Button would remove the duplication and the width mismatch.",
+    "Store persists with a 400ms debounce (sift.tsx:161), so a reload or deep link within about 400ms of a change loses that change. This only showed up in a test that navigated immediately after onboarding; it is unlikely for real users."
+  ],
+  "updated_files": ["/app/tests/a3_sort_all.py (new helper script; no app code changed)"],
+  "success_rate": {"backend": "N/A", "frontend": "88% (7 of 8 items fully pass; A2 partly fails)"},
+  "seed_data_creation": "None. Only localStorage state in the web preview, cleared before each run.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Onboarding: clear localStorage, then onboarding-name-input, onboarding-next-button, onboarding-size-next, onboarding-allow-button. Library is reached with tab-library; the collection screen needs header-back-button before tab-today. The demo has 28 items: Camera album 11, default pile 10. The sort-all loop in /app/tests/a3_sort_all.py handles done-screen, done-another-button and extra-mile-sheet. Measure widths with getBoundingClientRect on the testIDs."
+}

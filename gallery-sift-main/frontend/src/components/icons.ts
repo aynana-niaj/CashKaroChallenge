@@ -1,0 +1,20 @@
+// Per-icon imports keep the bundle small (the package index ships every icon).
+export { ArrowCounterClockwiseIcon } from "phosphor-react-native/src/icons/ArrowCounterClockwise";
+export { ArrowLeftIcon } from "phosphor-react-native/src/icons/ArrowLeft";
+export { CaretDownIcon } from "phosphor-react-native/src/icons/CaretDown";
+export { CaretDoubleUpIcon } from "phosphor-react-native/src/icons/CaretDoubleUp";
+export { CaretRightIcon } from "phosphor-react-native/src/icons/CaretRight";
+export { InfoIcon } from "phosphor-react-native/src/icons/Info";
+export { CheckIcon } from "phosphor-react-native/src/icons/Check";
+export { ClockIcon } from "phosphor-react-native/src/icons/Clock";
+export { FireIcon } from "phosphor-react-native/src/icons/Fire";
+export { GearIcon } from "phosphor-react-native/src/icons/Gear";
+export { HouseIcon } from "phosphor-react-native/src/icons/House";
+export { ImagesIcon } from "phosphor-react-native/src/icons/Images";
+export { LeafIcon } from "phosphor-react-native/src/icons/Leaf";
+export { MagnifyingGlassIcon } from "phosphor-react-native/src/icons/MagnifyingGlass";
+export { PlayIcon } from "phosphor-react-native/src/icons/Play";
+export { StackIcon } from "phosphor-react-native/src/icons/Stack";
+export { SparkleIcon } from "phosphor-react-native/src/icons/Sparkle";
+export { TrashIcon } from "phosphor-react-native/src/icons/Trash";
+export { XIcon } from "phosphor-react-native/src/icons/X";
